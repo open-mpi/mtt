@@ -11,7 +11,7 @@
 
 
 from FetchMTTTool import *
-from distutils.spawn import find_executable
+import shutil
 
 ## @addtogroup Tools
 # @{
@@ -36,13 +36,13 @@ class AlreadyInstalled(FetchMTTTool):
         return
 
     def activate(self):
-        # get the automatic procedure from IPlugin
-        IPlugin.activate(self)
+        # get the automatic procedure from MTTPlugin
+        MTTPlugin.activate(self)
         return
 
 
     def deactivate(self):
-        IPlugin.deactivate(self)
+        MTTPlugin.deactivate(self)
         return
 
     def print_name(self):
@@ -75,7 +75,7 @@ class AlreadyInstalled(FetchMTTTool):
             return
 
         # now look for the executable in our path
-        if not find_executable(cmds['exec']):
+        if not shutil.which(cmds['exec']):
             log['status'] = 1
             log['stderr'] = "Executable " + cmds['exec'] + " not found"
         else:

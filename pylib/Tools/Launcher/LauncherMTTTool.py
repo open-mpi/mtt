@@ -11,7 +11,7 @@
 #
 
 
-from yapsy.IPlugin import IPlugin
+from MTTPlugin import MTTPlugin
 
 import os
 import shlex
@@ -22,7 +22,7 @@ import re
 # @addtogroup Launcher
 # Tools for launching HPC jobs
 # @}
-class LauncherMTTTool(IPlugin):
+class LauncherMTTTool(MTTPlugin):
     def __init__(self, additionalCheck=None):
         # parameter: additionalCheck is a dict, see the SLURM plugin for usage
         self.additionalCheck = additionalCheck
@@ -42,7 +42,7 @@ class LauncherMTTTool(IPlugin):
         self.maxTests = 10000000
         self.midpath = False
         # initialise parent class
-        IPlugin.__init__(self)
+        MTTPlugin.__init__(self)
 
     def print_name(self):
         print("Launcher")

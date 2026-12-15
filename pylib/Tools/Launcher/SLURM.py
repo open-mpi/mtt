@@ -93,13 +93,13 @@ class SLURM(LauncherMTTTool):
 
 
     def activate(self):
-        # use the automatic procedure from IPlugin
-        IPlugin.activate(self)
+        # use the automatic procedure from MTTPlugin
+        MTTPlugin.activate(self)
         return
 
 
     def deactivate(self):
-        IPlugin.deactivate(self)
+        MTTPlugin.deactivate(self)
         if self.testDef and self.cmds and self.cmds['deallocate_cmd'] is not None:
             deallocate_cmdargs = shlex.split(self.cmds['deallocate_cmd'])
             self.deallocateCluster(None, self.cmds, self.testDef)

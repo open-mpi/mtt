@@ -9,17 +9,17 @@
 #
 
 
-from yapsy.IPlugin import IPlugin
+from MTTPlugin import MTTPlugin
 
 ## @addtogroup Stages
 # @{
 # @addtogroup Firmware
 # [Ordering 100] Firmware flash and query stage
 # @}
-class FirmwareMTTStage(IPlugin):
+class FirmwareMTTStage(MTTPlugin):
     def __init__(self):
         # initialise parent class
-        IPlugin.__init__(self)
+        MTTPlugin.__init__(self)
     def print_name(self):
         print("Firmware flash and query stage")
 

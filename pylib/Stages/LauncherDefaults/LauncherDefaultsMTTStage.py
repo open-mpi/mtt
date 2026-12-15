@@ -9,17 +9,17 @@
 #
 
 
-from yapsy.IPlugin import IPlugin
+from MTTPlugin import MTTPlugin
 
 ## @addtogroup Stages
 # @{
 # @addtogroup LauncherDefaults
 # [Ordering 490] Allow a user to set default values for a specific launcher
 # @}
-class LauncherDefaultsMTTStage(IPlugin):
+class LauncherDefaultsMTTStage(MTTPlugin):
     def __init__(self):
         # initialise parent class
-        IPlugin.__init__(self)
+        MTTPlugin.__init__(self)
     def print_name(self):
         print("Allow a user to set default values for a specific launcher")
 

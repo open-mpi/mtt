@@ -69,14 +69,14 @@ class Autotools(BuildMTTTool):
 
     def activate(self):
         if not self.activated:
-            # use the automatic procedure from IPlugin
-            IPlugin.activate(self)
+            # use the automatic procedure from MTTPlugin
+            MTTPlugin.activate(self)
             self.activated = True
         return
 
     def deactivate(self):
         if self.activated:
-            IPlugin.deactivate(self)
+            MTTPlugin.deactivate(self)
             self.activated = False
         return
 
@@ -161,7 +161,7 @@ class Autotools(BuildMTTTool):
                 # there may be more than one middleware noted here
                 # so break it apart just in case
                 # might be comma-delimited or space delimited
-                mware = re.split("\s|,", cmds['middleware'])
+                mware = re.split(r"\s|,", cmds['middleware'])
                 for m in mware:
                     # get the log entry of its location
                     midlog = testDef.logger.getLog(m)
@@ -365,7 +365,7 @@ class Autotools(BuildMTTTool):
             try:
                 deps = cmds['dependencies']
                 # might be comma-delimited or space delimited
-                dps = re.split("\s|,", deps)
+                dps = re.split(r"\s|,", deps)
                 # loop over the entries
                 for d in dps:
                     # get the location where the output of this stage was stored by

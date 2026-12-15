@@ -11,17 +11,9 @@ from builtins import str
 #
 
 import shutil
-import distutils.dir_util
 import os
 from BaseMTTUtility import *
 
-from sys import version_info
-import imp
-if version_info[0] == 3:
-  if version_info[1] <= 3:
-    from imp import reload
-  else :
-    from importlib import reload
 ## @addtogroup Utilities
 # @{
 # @section Copytree
@@ -84,19 +76,18 @@ class Copytree(BaseMTTUtility):
                 os.mkdir(dst)
             for srcpath in cmds['src'].split(','):
                 srcpath = srcpath.strip()
-                imp.reload(distutils.dir_util)
+                symlinks = bool(int(cmds['preserve_symlinks']))
                 if cmds['preserve_directory'] != "0":
                     subdst = os.path.join(dst,os.path.basename(srcpath))
                     while os.path.exists(subdst):
                         shutil.rmtree(subdst, ignore_errors=True)
                     if not os.path.exists(dst):
                         os.mkdir(subdst)
-                    distutils.dir_util.copy_tree(srcpath, subdst, preserve_symlinks=int(cmds['preserve_symlinks']))
+                    shutil.copytree(srcpath, subdst, symlinks=symlinks, dirs_exist_ok=True)
                 else:
-                    distutils.dir_util.copy_tree(srcpath, dst, preserve_symlinks=int(cmds['preserve_symlinks']))
+                    shutil.copytree(srcpath, dst, symlinks=symlinks, dirs_exist_ok=True)
             log['status'] = 0
-        except (os.error, shutil.Error, \
-                distutils.errors.DistutilsFileError) as e:
+        except (os.error, shutil.Error) as e:
             log['status'] = 1
             log['stderr'] = str(e)
         return

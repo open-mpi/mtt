@@ -14,11 +14,9 @@ import sys
 import configparser
 import importlib
 import logging
-import imp
 import datetime
 import tempfile
 import shutil
-from yapsy.PluginManager import PluginManager
 
 from ExecutorMTTTool import *
 
@@ -43,12 +41,12 @@ class CombinatorialEx(ExecutorMTTTool):
         self.iniLog = {}
 
     def activate(self):
-        # use the automatic procedure from IPlugin
-        IPlugin.activate(self)
+        # use the automatic procedure from MTTPlugin
+        MTTPlugin.activate(self)
         return
 
     def deactivate(self):
-        IPlugin.deactivate(self)
+        MTTPlugin.deactivate(self)
         return
 
     def print_name(self):

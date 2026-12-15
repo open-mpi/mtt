@@ -17,10 +17,8 @@ import sys
 import configparser
 import importlib
 import logging
-import imp
-from yapsy.PluginManager import PluginManager
+from MTTPlugin import PluginRegistry, loadSource
 import datetime
-from distutils.spawn import find_executable
 from threading import Semaphore
 from pathlib import Path
 import json
@@ -254,7 +252,7 @@ class TestDef(object):
 
         # find the loader utility so we can bootstrap ourselves
         try:
-            m = imp.load_source("LoadClasses", os.path.join(basedir, "LoadClasses.py"));
+            m = loadSource("LoadClasses", os.path.join(basedir, "LoadClasses.py"))
         except ImportError:
             print("ERROR: unable to load LoadClasses that must contain the class loader object")
             sys.exit(1)
@@ -289,34 +287,32 @@ class TestDef(object):
                 print(e)
                 sys.exit(1)
 
-        # Build plugin managers,
-        # class yapsy.PluginManager.PluginManager(categories_filter=None,
-        #           directories_list=None, plugin_info_ext=None, plugin_locator=None)
+        # Build plugin registries. They all scan the same plugin
+        # directories, so share the imported plugin modules between
+        # them to load each plugin file only once
+        moduleCache = {}
 
-        # Build the stages plugin manager
-        self.stages = PluginManager(None, plugindirs, None, None)
-        # Get a list of all the categories - this corresponds to
-        # the MTT stages that have been defined. Note that we
-        # don't need to formally define the stages here - anyone
-        # can add a new stage, or delete an old one, by simply
-        # adding or removing a plugin directory.
-        self.stages.setCategoriesFilter(self.loader.stages)
+        # Build the stages plugin registry, using the categories
+        # that correspond to the MTT stages that have been defined.
+        # Note that we don't need to formally define the stages
+        # here - anyone can add a new stage, or delete an old one,
+        # by simply adding or removing a plugin directory.
+        self.stages = PluginRegistry(self.loader.stages, plugindirs, moduleCache)
         # Load all plugins we find there
         self.stages.collectPlugins()
 
-        # Build the tools plugin manager - tools differ from sections
+        # Build the tools plugin registry - tools differ from sections
         # in that they are plugins we will use to execute the various
         # sections. For example, the TestRun section clearly needs the
         # ability to launch jobs. There are many ways to launch jobs
         # depending on the environment, and sometimes several ways to
         # start jobs even within one environment (e.g., mpirun vs
         # direct launch).
-        self.tools = PluginManager(None, plugindirs, None, None)
-        # Get the list of tools - not every tool will be capable
-        # of executing. For example, a tool that supports direct launch
-        # against a specific resource manager cannot be used on a
-        # system being managed by a different RM.
-        self.tools.setCategoriesFilter(self.loader.tools)
+        # Not every tool will be capable of executing. For example,
+        # a tool that supports direct launch against a specific
+        # resource manager cannot be used on a system being managed
+        # by a different RM.
+        self.tools = PluginRegistry(self.loader.tools, plugindirs, moduleCache)
         # Load all the tool plugins
         self.tools.collectPlugins()
         # Tool plugins are required to provide a function we can
@@ -324,10 +320,8 @@ class TestDef(object):
         # those now and prune those tools that cannot support this
         # environment
 
-        # Build the utilities plugins
-        self.utilities = PluginManager(None, plugindirs, None, None)
-        # Get the list of available utilities.
-        self.utilities.setCategoriesFilter(self.loader.utilities)
+        # Build the utilities plugin registry
+        self.utilities = PluginRegistry(self.loader.utilities, plugindirs, moduleCache)
         # Load all the utility plugins
         self.utilities.collectPlugins()
 
@@ -641,7 +635,7 @@ class TestDef(object):
     def configTest(self):
 
         # setup the configuration parser
-        self.config = configparser.SafeConfigParser(interpolation=configparser.ExtendedInterpolation())
+        self.config = configparser.ConfigParser(interpolation=configparser.ExtendedInterpolation())
 
         # Set the config parser to make option names case sensitive.
         self.config.optionxform = str

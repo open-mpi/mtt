@@ -9,17 +9,17 @@
 #
 
 
-from yapsy.IPlugin import IPlugin
+from MTTPlugin import MTTPlugin
 
 ## @addtogroup Tools
 # @{
 # @addtogroup CNC
 # Comand and control tools for system managment
 # @}
-class CNCMTTTool(IPlugin):
+class CNCMTTTool(MTTPlugin):
     def __init__(self):
         # initialise parent class
-        IPlugin.__init__(self)
+        MTTPlugin.__init__(self)
 
     def print_name(self):
         print("CNC")

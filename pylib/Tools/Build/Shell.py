@@ -62,14 +62,14 @@ class Shell(BuildMTTTool):
 
     def activate(self):
         if not self.activated:
-            # use the automatic procedure from IPlugin
-            IPlugin.activate(self)
+            # use the automatic procedure from MTTPlugin
+            MTTPlugin.activate(self)
             self.activated = True
         return
 
     def deactivate(self):
         if self.activated:
-            IPlugin.deactivate(self)
+            MTTPlugin.deactivate(self)
             self.activated = False
             if self.allocated and self.cmds and self.testDef:
                 self.deallocate({}, self.cmds, self.testDef)

@@ -17,10 +17,8 @@ import traceback
 import configparser
 import importlib
 import logging
-import imp
 import datetime
 import shlex
-from yapsy.PluginManager import PluginManager
 
 from ExecutorMTTTool import *
 
@@ -48,12 +46,12 @@ class SequentialEx(ExecutorMTTTool):
         self.options = {}
 
     def activate(self):
-        # use the automatic procedure from IPlugin
-        IPlugin.activate(self)
+        # use the automatic procedure from MTTPlugin
+        MTTPlugin.activate(self)
         return
 
     def deactivate(self):
-        IPlugin.deactivate(self)
+        MTTPlugin.deactivate(self)
         return
 
     def print_name(self):
