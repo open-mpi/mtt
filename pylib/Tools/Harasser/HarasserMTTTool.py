@@ -9,17 +9,17 @@
 #
 
 
-from yapsy.IPlugin import IPlugin
+from MTTPlugin import MTTPlugin
 
 ## @addtogroup Tools
 # @{
 # @addtogroup Harasser
 # Harasser tools for test content
 # @}
-class HarasserMTTTool(IPlugin):
+class HarasserMTTTool(MTTPlugin):
     def __init__(self):
         # initialise parent class
-        IPlugin.__init__(self)
+        MTTPlugin.__init__(self)
 
     def print_name(self):
         print("Harasser")

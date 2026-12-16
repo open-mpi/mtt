@@ -87,13 +87,13 @@ class PRRTE(LauncherMTTTool):
 
 
     def activate(self):
-        # use the automatic procedure from IPlugin
-        IPlugin.activate(self)
+        # use the automatic procedure from MTTPlugin
+        MTTPlugin.activate(self)
         return
 
 
     def deactivate(self):
-        IPlugin.deactivate(self)
+        MTTPlugin.deactivate(self)
         if self.testDef and self.cmds and self.cmds['deallocate_cmd'] is not None:
             deallocate_cmdargs = shlex.split(self.cmds['deallocate_cmd'])
             self.deallocateCluster(None, self.cmds, self.testDef)
@@ -130,7 +130,7 @@ class PRRTE(LauncherMTTTool):
         version = None
         for lg2 in lg:
             try:
-                if lg2['mpi_info']['version'] is not "Unknown":
+                if lg2['mpi_info']['version'] != "Unknown":
                     version = lg2['mpi_info']['version']
                 del lg2['mpi_info']
             except:

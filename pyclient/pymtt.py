@@ -13,9 +13,8 @@
 import os
 import sys
 import configparser
-import importlib
+import importlib.util
 import logging
-from yapsy.PluginManager import PluginManager
 import argparse
 import shlex
 
@@ -251,12 +250,17 @@ if not os.path.exists(basedir) or not os.path.isdir(basedir):
 if (args.debug):
     logging.basicConfig(level=logging.DEBUG)
 
+# make the modules that live alongside TestDef (MTTPlugin,
+# LoadClasses) importable by TestDef and the plugin base classes
+sys.path.insert(0, basedir)
+
 # load the "testdef" Test Definition class so we can
 # begin building this test
 try:
     m = load_source("TestDef", os.path.join(basedir, "TestDef.py"))
-except Exception:
+except Exception as e:
     print("ERROR: unable to load TestDef that must contain the Test Definition object")
+    print(e)
     exit(1)
 cls = getattr(m, "TestDef")
 a = cls()

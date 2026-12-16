@@ -9,17 +9,17 @@
 #
 
 
-from yapsy.IPlugin import IPlugin
+from MTTPlugin import MTTPlugin
 
 ## @addtogroup Stages
 # @{
 # @addtogroup Reporter
 # [Ordering 600] Report tests results stage
 # @}
-class ReporterMTTStage(IPlugin):
+class ReporterMTTStage(MTTPlugin):
     def __init__(self):
         # initialise parent class
-        IPlugin.__init__(self)
+        MTTPlugin.__init__(self)
     def print_name(self):
         print("Report test results stage")
 

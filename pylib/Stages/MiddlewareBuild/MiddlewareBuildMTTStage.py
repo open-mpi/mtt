@@ -9,17 +9,17 @@
 #
 
 
-from yapsy.IPlugin import IPlugin
+from MTTPlugin import MTTPlugin
 
 ## @addtogroup Stages
 # @{
 # @addtogroup MiddlewareBuild
 # [Ordering 400] Stage for building middleware such as MPI
 # @}
-class MiddlewareBuildMTTStage(IPlugin):
+class MiddlewareBuildMTTStage(MTTPlugin):
     def __init__(self):
         # initialise parent class
-        IPlugin.__init__(self)
+        MTTPlugin.__init__(self)
     def print_name(self):
         print("Stage for building middleware such as MPI")
 

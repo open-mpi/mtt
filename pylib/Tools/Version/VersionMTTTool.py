@@ -8,15 +8,15 @@
 # $HEADER$
 #
 
-from yapsy.IPlugin import IPlugin
+from MTTPlugin import MTTPlugin
 
 ## @addtogroup Tools
 # @{
 # @addtogroup Version
 # Tools that collect version information
 # @}
-class VersionMTTTool(IPlugin):
+class VersionMTTTool(MTTPlugin):
     def __init__(self):
         # initialise parent class
-        IPlugin.__init__(self)
+        MTTPlugin.__init__(self)
 

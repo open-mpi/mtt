@@ -49,8 +49,8 @@ class Harasser(HarasserMTTTool):
         """Activates plugin
         """
         if not self.activated:
-            # use the automatic procedure from IPlugin
-            IPlugin.activate(self)
+            # use the automatic procedure from MTTPlugin
+            MTTPlugin.activate(self)
             self.activated = True
         return
 
@@ -58,7 +58,7 @@ class Harasser(HarasserMTTTool):
         """Deactivates plugin
         """
         if self.activated:
-            IPlugin.deactivate(self)
+            MTTPlugin.deactivate(self)
             self.activated = False
             if self.execution_counter > 0:
                 self.testDef.logger.verbose_print("Harasser plugin stopped while harassers were running. Cleaning up harassers...")

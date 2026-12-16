@@ -9,17 +9,17 @@
 #
 
 
-from yapsy.IPlugin import IPlugin
+from MTTPlugin import MTTPlugin
 
 ## @addtogroup Stages
 # @{
 # @addtogroup MiddlewareGet
 # [Ordering 300] Stage for getting middleware source code
 # @}
-class MiddlewareGetMTTStage(IPlugin):
+class MiddlewareGetMTTStage(MTTPlugin):
     def __init__(self):
         # initialise parent class
-        IPlugin.__init__(self)
+        MTTPlugin.__init__(self)
     def print_name(self):
         print("Stage for getting middleware source code")
 

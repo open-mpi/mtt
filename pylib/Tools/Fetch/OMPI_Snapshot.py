@@ -14,7 +14,6 @@
 import os
 from urllib.parse import urlparse
 from FetchMTTTool import *
-from distutils.spawn import find_executable
 import requests
 import sys
 import shutil
@@ -45,12 +44,12 @@ class OMPI_Snapshot(FetchMTTTool):
 
     def activate(self):
         if not self.activated:
-            # use the automatic procedure from IPlugin
-            IPlugin.activate(self)
+            # use the automatic procedure from MTTPlugin
+            MTTPlugin.activate(self)
         return
 
     def deactivate(self):
-        IPlugin.deactivate(self)
+        MTTPlugin.deactivate(self)
         return
 
     def print_name(self):
@@ -141,7 +140,7 @@ class OMPI_Snapshot(FetchMTTTool):
         except KeyError:
             pass
         # now look for the executable in our path
-        if not find_executable("curl"):
+        if not shutil.which("curl"):
             log['status'] = 1
             log['stderr'] = "curl command not found"
             return

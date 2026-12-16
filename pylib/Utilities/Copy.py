@@ -11,18 +11,9 @@ from builtins import str
 #
 
 import shutil
-import distutils.dir_util
-import distutils.file_util
 import os
 from BaseMTTUtility import *
 
-from sys import version_info
-import imp
-if version_info[0] == 3:
-  if version_info[1] <= 3:
-    from imp import reload
-  else :
-    from importlib import reload
 ## @addtogroup Utilities
 # @{
 # @section Copy
@@ -83,19 +74,16 @@ class Copy(BaseMTTUtility):
             os.mkdir(dst)
             for src in cmds['src'].split(','):
                 src = src.strip()
-                # Clear the cache so that distutils.dir_util doesn't assume the same directory structure from last time things were copied
-                reload(distutils.dir_util)
                 if os.path.isdir(src):
-                    # Distutils copy tree copies the contents of the directory into the target dir
-                    # Modify that to copy the directory
+                    # copy the directory itself, not just its contents,
+                    # into the target dir
                     dst_dir = os.path.join(dst,os.path.basename(src))
                     os.mkdir(dst_dir)
-                    distutils.dir_util.copy_tree(src, dst_dir, preserve_symlinks=int(cmds['preserve_symlinks']))
+                    shutil.copytree(src, dst_dir, symlinks=bool(int(cmds['preserve_symlinks'])), dirs_exist_ok=True)
                 else:
-                    distutils.file_util.copy_file(src, dst)
+                    shutil.copy2(src, dst)
             log['status'] = 0
-        except (os.error, shutil.Error, \
-                distutils.errors.DistutilsFileError) as e:
+        except (os.error, shutil.Error) as e:
             log['status'] = 1
             log['stderr'] = str(e)
         return

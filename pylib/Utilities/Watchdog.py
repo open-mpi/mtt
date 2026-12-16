@@ -87,13 +87,13 @@ class Watchdog(BaseMTTUtility):
 
     def activate(self):
         if not self.activated:
-            IPlugin.activate(self)
+            MTTPlugin.activate(self)
             self.activated = True
 
     # Catch when deactivated to stop the timer thread
     def deactivate(self):
         if self.activated:
-            IPlugin.deactivate(self)
+            MTTPlugin.deactivate(self)
             for i,_ in enumerate(self.timer):
                 self.stop(i)
             self.activated = False

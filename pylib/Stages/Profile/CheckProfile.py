@@ -48,13 +48,13 @@ class CheckProfile(ProfileMTTStage):
         return
 
     def activate(self):
-        # get the automatic procedure from IPlugin
-        IPlugin.activate(self)
+        # get the automatic procedure from MTTPlugin
+        MTTPlugin.activate(self)
         return
 
 
     def deactivate(self):
-        IPlugin.deactivate(self)
+        MTTPlugin.deactivate(self)
         return
 
     def print_name(self):
