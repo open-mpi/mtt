@@ -1,0 +1,13 @@
+# Python packages needed by the MTT client (pyclient/pymtt.py).
+# Install into the virtual environment used to run MTT:
+#   pip install -r requirements.txt
+#
+# Plugins whose package is missing are skipped at startup with an
+# "Unable to import plugin" error naming the missing module.
+
+# OMPI_Snapshot fetch tool, IUDatabase reporter
+requests
+# JunitXML reporter
+junit-xml
+# Hostfile build tool
+python-hostlist

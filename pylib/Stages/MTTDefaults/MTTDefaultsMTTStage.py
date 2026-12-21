@@ -9,17 +9,17 @@
 #
 
 
-from yapsy.IPlugin import IPlugin
+from MTTPlugin import MTTPlugin
 
 ## @addtogroup Stages
 # @{
 # @addtogroup MTTDefaults
 # [Ordering 0] Set MTT defaults for this test definition
 # @}
-class MTTDefaultsMTTStage(IPlugin):
+class MTTDefaultsMTTStage(MTTPlugin):
     def __init__(self):
         # initialise parent class
-        IPlugin.__init__(self)
+        MTTPlugin.__init__(self)
     def print_name(self):
         print("Set MTT defaults for this test definition")
 

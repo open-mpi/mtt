@@ -11,11 +11,11 @@ from builtins import object
 #
 
 import os
-import imp
 import sys
 import datetime
 from bisect import *
 from pathlib import Path
+from MTTPlugin import loadSource
 
 class LoadClasses(object):
     def __init__(self):
@@ -40,10 +40,12 @@ class LoadClasses(object):
                 continue
 
             try:
-                # Python 2 requires string cast
-                m = imp.load_source(modname, str(filename))
-            except ImportError:
+                # register under the bare module name so plugins can
+                # do "from <modname> import *"
+                m = loadSource(modname, filename)
+            except ImportError as e:
                 print("ERROR: unable to load " + modname + " from file " + str(filename))
+                print(e)
                 exit(1)
             # add the class to the corresponding category
             try:

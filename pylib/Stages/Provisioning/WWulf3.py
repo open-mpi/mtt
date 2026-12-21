@@ -52,13 +52,13 @@ class WWulf3(ProvisionMTTStage):
 
 
     def activate(self):
-        # use the automatic procedure from IPlugin
-        IPlugin.activate(self)
+        # use the automatic procedure from MTTPlugin
+        MTTPlugin.activate(self)
         return
 
 
     def deactivate(self):
-        IPlugin.deactivate(self)
+        MTTPlugin.deactivate(self)
         if self.allocated and self.testDef and self.cmds:
             self.deallocate({}, self.cmds, self.testDef)
 

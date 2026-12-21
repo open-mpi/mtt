@@ -14,7 +14,6 @@
 import os
 from urllib.parse import urlparse
 from FetchMTTTool import *
-from distutils.spawn import find_executable
 import sys
 import shutil
 
@@ -44,12 +43,12 @@ class FetchTarball(FetchMTTTool):
 
     def activate(self):
         if not self.activated:
-            # use the automatic procedure from IPlugin
-            IPlugin.activate(self)
+            # use the automatic procedure from MTTPlugin
+            MTTPlugin.activate(self)
         return
 
     def deactivate(self):
-        IPlugin.deactivate(self)
+        MTTPlugin.deactivate(self)
         return
 
     def print_name(self):
@@ -119,11 +118,11 @@ class FetchTarball(FetchMTTTool):
         # a standard system executable so we don't use
         # environmental modules here
         fetchcmd = cmds['cmd'].split()
-        if not find_executable(fetchcmd[0]):
+        if not shutil.which(fetchcmd[0]):
             log['status'] = 1
             log['stderr'] = "Executable " + fetchcmd[0] + " not found"
             return
-        if not find_executable("tar"):
+        if not shutil.which("tar"):
             log['status'] = 1
             log['stderr'] = "Executable tar not found"
             return

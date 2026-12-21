@@ -9,17 +9,17 @@
 #
 
 
-from yapsy.IPlugin import IPlugin
+from MTTPlugin import MTTPlugin
 
 ## @addtogroup Stages
 # @{
 # @addtogroup Profile
 # [Ordering 210] Stage for profiling the system upon which the tests will be conducted
 # @}
-class ProfileMTTStage(IPlugin):
+class ProfileMTTStage(MTTPlugin):
     def __init__(self):
         # initialise parent class
-        IPlugin.__init__(self)
+        MTTPlugin.__init__(self)
     def print_name(self):
         print("Stage for profiling the system upon which the tests will be conducted")
 

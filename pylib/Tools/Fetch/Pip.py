@@ -14,7 +14,6 @@
 import os
 from urllib.parse import urlparse
 from FetchMTTTool import *
-from distutils.spawn import find_executable
 import sys
 import shutil
 import subprocess
@@ -47,12 +46,12 @@ class Pip(FetchMTTTool):
 
     def activate(self):
         if not self.activated:
-            # use the automatic procedure from IPlugin
-            IPlugin.activate(self)
+            # use the automatic procedure from MTTPlugin
+            MTTPlugin.activate(self)
         return
 
     def deactivate(self):
-        IPlugin.deactivate(self)
+        MTTPlugin.deactivate(self)
         return
 
     def print_name(self):
@@ -94,7 +93,7 @@ class Pip(FetchMTTTool):
         pipcmd = cmds['cmd'].split()
         for p in pipcmd:
             # check for existence
-            if find_executable(p):
+            if shutil.which(p):
                 pip = p
                 break
         if pip == None:

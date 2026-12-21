@@ -14,7 +14,6 @@
 import os
 from urllib.parse import urlparse
 from FetchMTTTool import *
-from distutils.spawn import find_executable
 import sys
 import shutil
 
@@ -47,12 +46,12 @@ class FetchRPM(FetchMTTTool):
 
     def activate(self):
         if not self.activated:
-            # use the automatic procedure from IPlugin
-            IPlugin.activate(self)
+            # use the automatic procedure from MTTPlugin
+            MTTPlugin.activate(self)
         return
 
     def deactivate(self):
-        IPlugin.deactivate(self)
+        MTTPlugin.deactivate(self)
         return
 
     def print_name(self):
@@ -91,7 +90,7 @@ class FetchRPM(FetchMTTTool):
         # a standard system executable so we don't use
         # environmental modules here
         basecmd = cmds['query'].split(' ',1)[0]
-        if not find_executable(basecmd):
+        if not shutil.which(basecmd):
             log['status'] = 1
             log['stderr'] = "Executable " + basecmd + " not found"
             return
